@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 学习站</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-title">AI 学习站</div>
+      <div class="brand-sub">从会用到能讲</div>
+    </div>
+
+    <div class="segmented" id="tabs">
+      <button class="on" data-tab="read">教材</button>
+      <button data-tab="quiz">练习</button>
+      <button data-tab="wrong">错题本</button>
+    </div>
+
+    <div class="meter">
+      <div class="meter-head"><span>教材进度</span><span id="readPct">0%</span></div>
+      <div class="meter-bar"><i id="readBar"></i></div>
+      <div class="meter-foot">
+        <span id="readCount">0 / 0 章</span>
+        <span id="quizStat">错题 0</span>
+      </div>
+    </div>
+
+    <nav class="tree" id="tree"></nav>
+    <div class="sidebar-foot">进度仅保存在本地浏览器</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="目录">目录</button>
+      <div class="crumbs" id="crumbs">教材 / 学习地图</div>
+      <div class="top-actions" id="topActions"></div>
+    </header>
+    <div class="stage" id="stage"></div>
+  </main>
+</div>
+
+<script src="./data/course.js"></script>
+<script src="./data/questions.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
