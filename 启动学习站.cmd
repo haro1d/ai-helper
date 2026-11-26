@@ -1,20 +1,20 @@
 @echo off
-chcp 65001 >nul
+chcp 936 >nul
 setlocal
 cd /d "%~dp0"
 set PORT=8765
 
 echo.
 echo ============================================
-echo   AI 学习站
-echo   地址: http://localhost:%PORT%/web/index.html
-echo   关闭此窗口即停止服务
+echo   AI ѧϰվ
+echo   ��ַ: http://localhost:%PORT%/web/index.html
+echo   �رմ˴��ڼ�ֹͣ����
 echo ============================================
 echo.
 
 where python >nul 2>nul
 if %errorlevel%==0 (
-  echo 使用 Python 启动...
+  echo ʹ�� Python ����...
   timeout /t 1 >nul
   start "" "http://localhost:%PORT%/web/index.html"
   python -m http.server %PORT%
@@ -23,13 +23,13 @@ if %errorlevel%==0 (
 
 where npx >nul 2>nul
 if %errorlevel%==0 (
-  echo 使用 Node (npx http-server) 启动...
+  echo ʹ�� Node (npx http-server) ����...
   timeout /t 1 >nul
   start "" "http://localhost:%PORT%/web/index.html"
   npx --yes http-server . -p %PORT% -c-1
   goto :eof
 )
 
-echo 没有找到 Python 或 Node.js，无法启动本地服务。
-echo 你可以直接用编辑器阅读各章 md 文件。
+echo û���ҵ� Python �� Node.js���޷��������ط���
+echo �����ֱ���ñ༭���Ķ����� md �ļ���
 pause
